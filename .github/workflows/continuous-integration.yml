@@ -43,6 +43,7 @@ jobs:
             test "$(command -v git)" = "/usr/local/bin/git"
             test ! -e /usr/bin/git
             test ! -d /usr/local/share/nvm
+            test ! -d "$HOME/.oh-my-zsh"
 
             response_file="$(mktemp)"
             server_log="$(mktemp)"
