@@ -30,13 +30,15 @@ jobs:
             set -euo pipefail
             php_version="$(sed -n 's/^FROM php:\([^-]*\)-.*$/\1/p' .devcontainer/Dockerfile)"
             composer_version="$(sed -n 's/^FROM composer:\([^@]*\)@.*$/\1/p' .devcontainer/Dockerfile)"
+            xdebug_version="$(sed -n 's/^ARG XDEBUG_VERSION=//p' .devcontainer/Dockerfile)"
             test -n "$php_version"
             test -n "$composer_version"
+            test -n "$xdebug_version"
 
             XDEBUG_MODE=off php -l index.php
             test "$(XDEBUG_MODE=off php -r 'echo PHP_VERSION;')" = "$php_version"
             test "$(XDEBUG_MODE=off composer --version --no-ansi | awk '{print $3}')" = "$composer_version"
-            test "$(XDEBUG_MODE=off php -r 'echo phpversion("xdebug");')" = "3.5.3"
+            test "$(XDEBUG_MODE=off php -r 'echo phpversion("xdebug");')" = "$xdebug_version"
             test "$(git version | awk '{print $3}')" = "2.98.0"
             test "$(command -v git)" = "/usr/local/bin/git"
             test ! -e /usr/bin/git
