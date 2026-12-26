@@ -28,22 +28,12 @@ jobs:
           push: never
           runCmd: |
             set -euo pipefail
-            php_version="$(sed -n 's/^FROM php:\([^-]*\)-.*$/\1/p' .devcontainer/Dockerfile)"
-            composer_version="$(sed -n 's/^FROM composer:\([^@]*\)@.*$/\1/p' .devcontainer/Dockerfile)"
-            xdebug_version="$(sed -n 's/^ARG XDEBUG_VERSION=//p' .devcontainer/Dockerfile)"
-            test -n "$php_version"
-            test -n "$composer_version"
-            test -n "$xdebug_version"
-
             XDEBUG_MODE=off php -l index.php
-            test "$(XDEBUG_MODE=off php -r 'echo PHP_VERSION;')" = "$php_version"
-            test "$(XDEBUG_MODE=off composer --version --no-ansi | awk '{print $3}')" = "$composer_version"
-            test "$(XDEBUG_MODE=off php -r 'echo phpversion("xdebug");')" = "$xdebug_version"
-            test "$(git version | awk '{print $3}')" = "2.98.0"
-            test "$(command -v git)" = "/usr/local/bin/git"
-            test ! -e /usr/bin/git
-            test ! -d /usr/local/share/nvm
-            test ! -d "$HOME/.oh-my-zsh"
+            test "$(XDEBUG_MODE=off php -r 'echo PHP_MAJOR_VERSION . "." . PHP_MINOR_VERSION;')" = "8.5"
+            XDEBUG_MODE=off composer --version --no-ansi
+            xdebug_version="$(XDEBUG_MODE=off php -r 'echo phpversion("xdebug");')"
+            test -n "$xdebug_version"
+            git --version
 
             response_file="$(mktemp)"
             server_log="$(mktemp)"
@@ -66,5 +56,6 @@ jobs:
               cat "$server_log" >&2
               exit 1
             fi
+            php_version="$(XDEBUG_MODE=off php -r 'echo PHP_VERSION;')"
             grep -Fq "Hello remote world!" "$response_file"
             grep -Fq "PHP Version $php_version" "$response_file"

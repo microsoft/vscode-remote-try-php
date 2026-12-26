@@ -14,7 +14,3 @@ updates:
     directory: "/"
     schedule:
       interval: weekly
-  - package-ecosystem: "docker"
-    directory: "/.devcontainer"
-    schedule:
-      interval: weekly

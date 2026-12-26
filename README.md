@@ -45,7 +45,7 @@ Follow these steps to open this sample in a container using the VS Code Dev Cont
 This sample uses PHP 8.5 on Debian 13 (Trixie), with Composer and Xdebug supplied by the image.
 Run `php -l index.php` to check the sample, then `php -S 0.0.0.0:8000` to start it.
 The debugger listens on Xdebug 3's default port, `9003`.
-The development image uses digest-pinned PHP and Composer images from [`.devcontainer/Dockerfile`](.devcontainer/Dockerfile) and exact Dev Container feature releases from [`.devcontainer/devcontainer.json`](.devcontainer/devcontainer.json). Dependabot tracks both dependency sources.
+Dependabot tracks updates to the MCR Dev Container image referenced in [`.devcontainer/devcontainer.json`](.devcontainer/devcontainer.json).
 Continuous integration builds this Dev Container and smoke-tests the PHP toolchain and sample application on every push and pull request.
 
 Once you have this sample opened, you'll be able to work with it like you would locally.
@@ -56,7 +56,7 @@ Some things to try:
    - Open `index.php`
    - Try adding some code and check out the language features.
    - Make a spelling mistake and notice it is detected. The [Code Spell Checker](https://marketplace.visualstudio.com/items?itemName=streetsidesoftware.code-spell-checker) extension was automatically installed because it is referenced in `.devcontainer/devcontainer.json`.
-   - Also notice that Xdebug and the [PHP Intelephense](https://marketplace.visualstudio.com/items?itemName=bmewburn.vscode-intelephense-client) extension are installed. Xdebug is installed by [`.devcontainer/Dockerfile`](.devcontainer/Dockerfile), while PHP Intelephense and the other extensions and editor settings are configured in [`.devcontainer/devcontainer.json`](.devcontainer/devcontainer.json).
+   - Also notice that Xdebug and the [PHP Intelephense](https://marketplace.visualstudio.com/items?itemName=bmewburn.vscode-intelephense-client) extension are installed. The MCR Dev Container image supplies Xdebug and contributes PHP extensions and editor settings through [image metadata](https://containers.dev/implementors/reference/#labels).
 
 
 1. **Terminal:** Press <kbd>ctrl</kbd>+<kbd>shift</kbd>+<kbd>\`</kbd> and type `uname` and other Linux commands from the terminal window.

@@ -1,9 +1,0 @@
-{
-	"id": "remove-system-git",
-	"version": "1.0.0",
-	"name": "Remove duplicate system Git",
-	"description": "Removes Debian's Git package after the current Git release is installed from source.",
-	"installsAfter": [
-		"ghcr.io/devcontainers/features/git"
-	]
-}

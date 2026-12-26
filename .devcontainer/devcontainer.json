@@ -2,46 +2,19 @@
 // README at: https://github.com/devcontainers/templates/tree/main/src/php
 {
 	"name": "PHP",
-	"build": {
-		"dockerfile": "Dockerfile",
-		"context": "."
-	},
+	// Or use a Dockerfile or Docker Compose file. More info: https://containers.dev/guide/dockerfile
+	"image": "mcr.microsoft.com/devcontainers/php:4-8.5-trixie",
 
 	// Features to add to the dev container. More info: https://containers.dev/features.
-	"features": {
-		"ghcr.io/devcontainers/features/git:1.3.8": {
-			"version": "2.98.0",
-			"ppa": false
-		},
-		"ghcr.io/devcontainers/features/common-utils:2.7.2": {
-			"installZsh": true,
-			"installOhMyZsh": false,
-			"installOhMyZshConfig": false,
-			"username": "vscode",
-			"userUid": "1000",
-			"userGid": "1000",
-			"upgradePackages": true
-		},
-		"./features/remove-system-git": {}
-	},
-	"overrideFeatureInstallOrder": [
-		"ghcr.io/devcontainers/features/common-utils",
-		"ghcr.io/devcontainers/features/git",
-		"./features/remove-system-git"
-	],
+	// "features": {},
 
 	// Configure tool-specific properties.
 	"customizations": {
 		// Configure properties specific to VS Code.
 		"vscode": {
-			"settings": {
-				"php.validate.executablePath": "/usr/local/bin/php"
-			},
+			"settings": {},
 			"extensions": [
-				"streetsidesoftware.code-spell-checker",
-				"xdebug.php-debug",
-				"bmewburn.vscode-intelephense-client",
-				"mrmlnc.vscode-apache"
+				"streetsidesoftware.code-spell-checker"
 			]
 		}
 	},
@@ -55,10 +28,11 @@
 			"label": "Hello Remote World",
 			"onAutoForward": "notify"
 		}
-	},
+	}
 
 	// Use 'postCreateCommand' to run commands after the container is created.
 	// "postCreateCommand": "sudo chmod a+x \"$(pwd)\" && sudo rm -rf /var/www/html && sudo ln -s \"$(pwd)\" /var/www/html"
 
-	"remoteUser": "vscode"
+	// Uncomment to connect as root instead. More info: https://aka.ms/dev-containers-non-root.
+	// "remoteUser": "root"
 }
