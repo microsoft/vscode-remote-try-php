@@ -45,6 +45,7 @@ Follow these steps to open this sample in a container using the VS Code Dev Cont
 This sample uses PHP 8.5 on Debian 13 (Trixie), with Composer and Xdebug supplied by the image.
 Run `php -l index.php` to check the sample, then `php -S 0.0.0.0:8000` to start it.
 The debugger listens on Xdebug 3's default port, `9003`.
+The development image uses digest-pinned PHP and Composer images from [`.devcontainer/Dockerfile`](.devcontainer/Dockerfile) and exact Dev Container feature releases from [`.devcontainer/devcontainer.json`](.devcontainer/devcontainer.json). Dependabot tracks both dependency sources.
 
 Once you have this sample opened, you'll be able to work with it like you would locally.
 
@@ -88,7 +89,7 @@ Some things to try:
 5. **Install Node.js using a Dev Container Feature:**
    - Press <kbd>F1</kbd> and select the **Dev Containers: Configure Container Features...** or **Codespaces: Configure Container Features...** command.
    - Type "node" in the text box at the top.
-   - Check the check box next to "Node.js (via nvm) and yarn" (published by devcontainers) 
+   - Check the check box next to "Node.js (via nvm) and yarn" (published by devcontainers)
    - Click OK
    - Press <kbd>F1</kbd> and select the **Dev Containers: Rebuild Container** or **Codespaces: Rebuild Container** command so the modifications are picked up.
 
