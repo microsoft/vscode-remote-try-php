@@ -28,8 +28,11 @@ jobs:
           push: never
           runCmd: |
             set -euo pipefail
+            expected_php_minor="$(sed -n 's#.*"image": *"mcr.microsoft.com/devcontainers/php:[^-]*-\([0-9][0-9.]*\)-.*#\1#p' .devcontainer/devcontainer.json)"
+            test -n "$expected_php_minor"
+
             XDEBUG_MODE=off php -l index.php
-            test "$(XDEBUG_MODE=off php -r 'echo PHP_MAJOR_VERSION . "." . PHP_MINOR_VERSION;')" = "8.5"
+            test "$(XDEBUG_MODE=off php -r 'echo PHP_MAJOR_VERSION . "." . PHP_MINOR_VERSION;')" = "$expected_php_minor"
             XDEBUG_MODE=off composer --version --no-ansi
             xdebug_version="$(XDEBUG_MODE=off php -r 'echo phpversion("xdebug");')"
             test -n "$xdebug_version"
