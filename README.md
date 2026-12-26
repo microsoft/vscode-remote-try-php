@@ -45,8 +45,6 @@ Follow these steps to open this sample in a container using the VS Code Dev Cont
 This sample uses PHP 8.5 on Debian 13 (Trixie), with Composer and Xdebug supplied by the image.
 Run `php -l index.php` to check the sample, then `php -S 0.0.0.0:8000` to start it.
 The debugger listens on Xdebug 3's default port, `9003`.
-Dependabot tracks updates to the MCR Dev Container image referenced in [`.devcontainer/devcontainer.json`](.devcontainer/devcontainer.json).
-Continuous integration builds this Dev Container and smoke-tests the PHP toolchain and sample application on every push and pull request.
 
 Once you have this sample opened, you'll be able to work with it like you would locally.
 
