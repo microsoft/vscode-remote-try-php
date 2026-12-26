@@ -28,9 +28,14 @@ jobs:
           push: never
           runCmd: |
             set -euo pipefail
+            php_version="$(sed -n 's/^FROM php:\([^-]*\)-.*$/\1/p' .devcontainer/Dockerfile)"
+            composer_version="$(sed -n 's/^FROM composer:\([^@]*\)@.*$/\1/p' .devcontainer/Dockerfile)"
+            test -n "$php_version"
+            test -n "$composer_version"
+
             XDEBUG_MODE=off php -l index.php
-            test "$(XDEBUG_MODE=off php -r 'echo PHP_VERSION;')" = "8.5.14"
-            test "$(XDEBUG_MODE=off composer --version --no-ansi | awk '{print $3}')" = "2.11.4"
+            test "$(XDEBUG_MODE=off php -r 'echo PHP_VERSION;')" = "$php_version"
+            test "$(XDEBUG_MODE=off composer --version --no-ansi | awk '{print $3}')" = "$composer_version"
             test "$(XDEBUG_MODE=off php -r 'echo phpversion("xdebug");')" = "3.5.3"
             test "$(git version | awk '{print $3}')" = "2.98.0"
             test "$(command -v git)" = "/usr/local/bin/git"
@@ -59,4 +64,4 @@ jobs:
               exit 1
             fi
             grep -Fq "Hello remote world!" "$response_file"
-            grep -Fq "PHP Version 8.5.14" "$response_file"
+            grep -Fq "PHP Version $php_version" "$response_file"
