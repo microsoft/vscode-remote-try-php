@@ -46,6 +46,7 @@ This sample uses PHP 8.5 on Debian 13 (Trixie), with Composer and Xdebug supplie
 Run `php -l index.php` to check the sample, then `php -S 0.0.0.0:8000` to start it.
 The debugger listens on Xdebug 3's default port, `9003`.
 The development image uses digest-pinned PHP and Composer images from [`.devcontainer/Dockerfile`](.devcontainer/Dockerfile) and exact Dev Container feature releases from [`.devcontainer/devcontainer.json`](.devcontainer/devcontainer.json). Dependabot tracks both dependency sources.
+Continuous integration builds this Dev Container and smoke-tests the PHP toolchain and sample application on every push and pull request.
 
 Once you have this sample opened, you'll be able to work with it like you would locally.
 
